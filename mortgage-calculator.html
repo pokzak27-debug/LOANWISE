@@ -169,7 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="input-group">
         <label for="loanAmount">Loan Amount (Principal)</label>
-        <input type="number" id="loanAmount" placeholder="e.g. 300000" min="1" step="1000">
+        <input type="number" id="loanAmount" data-prefill placeholder="e.g. 300000" min="1" step="1000">
       </div>
 
       <div class="input-group">
@@ -212,13 +212,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <nav class="silo-links" aria-label="Mortgage calculators in this section">
       <p class="silo-links-intro">In this section:</p>
       <p class="silo-links-row">
-        <a href="mortgage-calculator.html">30-year</a> ·
+        <a href="mortgage-calculator.html?months=360">30-year</a> ·
         <a href="mortgage-calculator.html">$150k</a> ·
-        <a href="mortgage-calculator.html">$200k</a> ·
+        <a href="mortgage-calculator.html?amount=200000">$200k</a> ·
         <a href="mortgage-calculator.html">$250k</a> ·
-        <a href="mortgage-calculator.html">$300k</a> ·
-        <a href="mortgage-calculator.html">$400k</a> ·
-        <a href="mortgage-calculator.html">$500k</a>
+        <a href="mortgage-calculator.html?amount=300000">$300k</a> ·
+        <a href="mortgage-calculator.html?amount=400000">$400k</a> ·
+        <a href="mortgage-calculator.html?amount=500000">$500k</a>
       </p>
     </nav>
 
@@ -265,7 +265,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <h2>How your mortgage monthly payment is calculated</h2>
       <p><strong>Simple:</strong> Fixed monthly payments over 15, 20, or 30 years. Each payment = interest + principal.</p>
-      <p>Early on, most goes to interest. Near the end, mostly principal. Three inputs drive the number: loan amount, rate, and term. Try our <a href="mortgage-calculator.html">$200k</a>, <a href="mortgage-calculator.html">$300k</a>, <a href="mortgage-calculator.html">$400k</a>, or <a href="mortgage-calculator.html">30-year</a> calculators.</p>
+      <p>Early on, most goes to interest. Near the end, mostly principal. Three inputs drive the number: loan amount, rate, and term. Try our <a href="mortgage-calculator.html?amount=200000">$200k</a>, <a href="mortgage-calculator.html?amount=300000">$300k</a>, <a href="mortgage-calculator.html?amount=400000">$400k</a>, or <a href="mortgage-calculator.html?months=360">30-year</a> calculators.</p>
 
       <h2>How to use this calculator</h2>
       <ol>
@@ -280,7 +280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>A <strong>$300,000</strong> mortgage at <strong>6.5%</strong> for <strong>30 years (360 months)</strong> gives a monthly payment of about <strong>$1,896</strong>. Over 30 years you’d pay roughly <strong>$682,600</strong> in total—<strong>$382,600</strong> in interest. With a 15-year term at the same rate, the payment rises to about <strong>$2,613</strong>, but total interest drops to around <strong>$170,300</strong>. Use the calculator above to compare your own scenarios.</p>
 
       <h2>More realistic examples</h2>
-      <p>A <strong>$450,000</strong> mortgage at <strong>7%</strong> for 30 years ≈ <strong>$2,994</strong>/month and about <strong>$627,500</strong> in total interest. A <strong>$350,000</strong> loan at <strong>6.75%</strong> for 30 years ≈ <strong>$2,270</strong>/month. Use our <a href="mortgage-calculator.html">mortgage for $300k</a>, <a href="mortgage-calculator.html">mortgage for $400k</a>, or <a href="mortgage-calculator.html">mortgage for $500k</a> for pre-filled amounts.</p>
+      <p>A <strong>$450,000</strong> mortgage at <strong>7%</strong> for 30 years ≈ <strong>$2,994</strong>/month and about <strong>$627,500</strong> in total interest. A <strong>$350,000</strong> loan at <strong>6.75%</strong> for 30 years ≈ <strong>$2,270</strong>/month. Use our <a href="mortgage-calculator.html?amount=300000">mortgage for $300k</a>, <a href="mortgage-calculator.html?amount=400000">mortgage for $400k</a>, or <a href="mortgage-calculator.html?amount=500000">mortgage for $500k</a> for pre-filled amounts.</p>
 
       <h2>Term comparison: $300,000 at 6.5% APR</h2>
       <p>How loan term affects monthly payment and total interest:</p>
@@ -310,7 +310,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Shorter terms mean higher monthly payments but far less interest over the life of the loan. A $300,000 mortgage at 6.5% costs about $382,600 in interest over 30 years. The same loan over 15 years costs only $170,300 in interest—a savings of over $212,000—but the monthly payment rises from $1,896 to $2,613. Use this mortgage calculator to see how term length affects both your payment and total cost.</p>
 
       <h3>Stress-test rate changes</h3>
-      <p>Even small rate changes matter on a large mortgage. A quarter-point drop on a $400,000 loan can save tens of thousands in interest over 30 years. Try different rates to see how market shifts or credit improvements might affect your payment. Compare with our <a href="mortgage-calculator.html">15-year mortgage</a> or <a href="mortgage-calculator.html">30-year mortgage</a> calculators for dedicated tools.</p>
+      <p>Even small rate changes matter on a large mortgage. A quarter-point drop on a $400,000 loan can save tens of thousands in interest over 30 years. Try different rates to see how market shifts or credit improvements might affect your payment. Compare with our <a href="mortgage-calculator.html">15-year mortgage</a> or <a href="mortgage-calculator.html?months=360">30-year mortgage</a> calculators for dedicated tools.</p>
 
       <h2>What to know when you shop</h2>
       <p>Try a few rate and term combinations—even a quarter-point on a large balance matters over decades. If your loan wraps fees into the balance, add them to the amount field. Compare with our <a href="car-loan-calculator.html">car loan calculator</a>, <a href="personal-loan-calculator.html">personal loan calculator</a>, <a href="business-loan-calculator.html">business loan calculator</a>, or <a href="simple-interest-calculator.html">simple interest calculator</a>.</p>
@@ -456,6 +456,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
+  <script src="loan-math.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

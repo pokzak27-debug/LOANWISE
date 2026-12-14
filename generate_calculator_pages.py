@@ -168,6 +168,7 @@ FOOTER_HTML = '''  <footer class="site-footer">
     </div>
   </footer>
 
+  <script src="loan-math.js" defer></script>
   <script src="script.js" defer></script>'''
 
 
