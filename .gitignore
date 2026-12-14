@@ -10,3 +10,5 @@ _bmad/
 *.html.txt
 *.css.txt
 *.js.txt
+
+/dist/

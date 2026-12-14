@@ -24,8 +24,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;if('fetchPriority
   <meta property="og:url" content="https://loanwisecalc.com/loan-calculator-with-extra-payments.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LoanWise">
-  <link rel="preload" href="style.css" as="style">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="style.css?v=2026-12" as="style">
+  <link rel="stylesheet" href="style.css?v=2026-12">
 
   <script type="application/ld+json">
 {
@@ -163,7 +163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="extraPayment">Extra Payment (per month)</label>
         <input type="number" id="extraPayment" placeholder="e.g. 100" min="0" step="10" value="0">
       </div>
-      <button type="button" id="calculateBtn">Calculate — see savings</button>
+      <button type="button" id="calculateBtn" data-special-loan="extra">Calculate — see savings</button>
       <div class="results" id="results">
         <div class="result-card">
           <p class="result-label">Monthly Payment (base)</p>
@@ -353,38 +353,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
-  <script>
-  (function() {
-    const CURRENCIES = ['USD','EUR','GBP','MAD','CAD','AUD','CHF','JPY','AED'];
-    function fmt(amt, c) {
-      const o = { style:'currency', currency: CURRENCIES.includes(c)?c:'USD', minimumFractionDigits:2, maximumFractionDigits:2 };
-      if (c==='JPY') { o.minimumFractionDigits=0; o.maximumFractionDigits=0; }
-      return new Intl.NumberFormat('en-US',o).format(amt);
-    }
-    function pmt(P,r,n){ if(P<=0||n<=0)return null; const mr=r/100/12; if(mr===0)return P/n; const f=Math.pow(1+mr,n); return (P*mr*f)/(f-1); }
-    const loan=document.getElementById('loanAmount'), rate=document.getElementById('interestRate'), term=document.getElementById('loanTerm'), extra=document.getElementById('extraPayment'), currency=document.getElementById('currency'), btn=document.getElementById('calculateBtn');
-    const outPmt=document.getElementById('monthlyPayment'), outMonths=document.getElementById('monthsToPayoff'), outSaved=document.getElementById('interestSaved'), outMonthsSaved=document.getElementById('monthsSaved');
-    function run(){
-      const P=parseFloat(loan?.value)||0, r=parseFloat(rate?.value)||0, n=parseInt(term?.value,10)||0, ex=Math.max(0,parseFloat(extra?.value)||0);
-      if(P<=0||n<=0){ [outPmt,outMonths,outSaved,outMonthsSaved].forEach(el=>{if(el){el.textContent='—';el.classList.remove('has-value');}}); return; }
-      const basePmt=pmt(P,r,n); if(!basePmt){ [outPmt,outMonths,outSaved,outMonthsSaved].forEach(el=>{if(el){el.textContent='—';el.classList.remove('has-value');}}); return; }
-      const c=currency?.value||'USD';
-      if(outPmt){outPmt.textContent=fmt(basePmt,c);outPmt.classList.add('has-value');}
-      const totalInterestNoExtra=basePmt*n-P;
-      let bal=P, mr=r/100/12, months=0, totalInterestPaid=0, monthlyPmt=basePmt+ex;
-      while(bal>0.01&&months<600){
-        const intPortion=bal*mr; totalInterestPaid+=intPortion;
-        const princPortion=Math.min(bal,monthlyPmt-intPortion); bal-=princPortion;
-        months++;
-      }
-      const interestSaved=totalInterestNoExtra-totalInterestPaid; const monthsSaved=Math.max(0,n-months);
-      if(outMonths){outMonths.textContent=months+' months';outMonths.classList.add('has-value');}
-      if(outSaved){outSaved.textContent=fmt(interestSaved,c);outSaved.classList.add('has-value');}
-      if(outMonthsSaved){outMonthsSaved.textContent=monthsSaved+' months';outMonthsSaved.classList.add('has-value');}
-    }
-    if(btn)btn.addEventListener('click',run);
-    [loan,rate,term,extra].forEach(el=>{if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});});
-  })();
-  </script>
+  <script src="loan-math.js" defer></script>
+  <script src="special-loan.js" defer></script>
 </body>
 </html>

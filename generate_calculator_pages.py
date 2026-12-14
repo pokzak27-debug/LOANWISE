@@ -168,7 +168,8 @@ FOOTER_HTML = '''  <footer class="site-footer">
     </div>
   </footer>
 
-  <script src="script.js" defer></script>'''
+  <script src="loan-math.js" defer></script>
+  <script src="script.js?v=2026-12" defer></script>'''
 
 
 def format_amount(amt):

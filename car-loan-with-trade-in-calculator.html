@@ -24,8 +24,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;if('fetchPriority
   <meta property="og:url" content="https://loanwisecalc.com/car-loan-with-trade-in-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LoanWise">
-  <link rel="preload" href="style.css" as="style">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="style.css?v=2026-12" as="style">
+  <link rel="stylesheet" href="style.css?v=2026-12">
 
   <script type="application/ld+json">
 {
@@ -169,7 +169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="loanTerm">Loan Term (months)</label>
         <input type="number" id="loanTerm" placeholder="e.g. 60" min="1" max="600" step="1">
       </div>
-      <button type="button" id="calculateBtn">Calculate your car loan payment</button>
+      <button type="button" id="calculateBtn" data-special-loan="trade">Calculate your car loan payment</button>
       <div class="results" id="results">
         <div class="result-card">
           <p class="result-label">Amount Financed</p>
@@ -369,32 +369,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
-  <script>
-  (function() {
-    const CURRENCIES = ['USD','EUR','GBP','MAD','CAD','AUD','CHF','JPY','AED'];
-    function fmt(amt, c) {
-      const o = { style:'currency', currency: CURRENCIES.includes(c)?c:'USD', minimumFractionDigits:2, maximumFractionDigits:2 };
-      if (c==='JPY') { o.minimumFractionDigits=0; o.maximumFractionDigits=0; }
-      return new Intl.NumberFormat('en-US',o).format(amt);
-    }
-    function pmt(P,r,n){ if(P<=0||n<=0)return null; const mr=r/100/12; if(mr===0)return P/n; const f=Math.pow(1+mr,n); return (P*mr*f)/(f-1); }
-    const carPrice=document.getElementById('carPrice'), tradeIn=document.getElementById('tradeIn'), down=document.getElementById('downPayment'), rate=document.getElementById('interestRate'), term=document.getElementById('loanTerm'), currency=document.getElementById('currency'), btn=document.getElementById('calculateBtn');
-    const outFin=document.getElementById('amountFinanced'), outPmt=document.getElementById('monthlyPayment'), outTot=document.getElementById('totalPayment'), outInt=document.getElementById('totalInterest');
-    function run(){
-      const p=parseFloat(carPrice?.value)||0, t=parseFloat(tradeIn?.value)||0, d=parseFloat(down?.value)||0, r=parseFloat(rate?.value)||0, n=parseInt(term?.value,10)||0;
-      const principal=Math.max(0, p-t-d);
-      if(principal<=0||n<=0){ [outFin,outPmt,outTot,outInt].forEach(el=>{if(el){el.textContent='—';el.classList.remove('has-value');}}); return; }
-      const payment=pmt(principal,r,n); if(!payment){ [outFin,outPmt,outTot,outInt].forEach(el=>{if(el){el.textContent='—';el.classList.remove('has-value');}}); return; }
-      const c=currency?.value||'USD';
-      if(outFin){outFin.textContent=fmt(principal,c);outFin.classList.add('has-value');}
-      if(outPmt){outPmt.textContent=fmt(payment,c);outPmt.classList.add('has-value');}
-      const total=payment*n;
-      if(outTot){outTot.textContent=fmt(total,c);outTot.classList.add('has-value');}
-      if(outInt){outInt.textContent=fmt(total-principal,c);outInt.classList.add('has-value');}
-    }
-    if(btn)btn.addEventListener('click',run);
-    [carPrice,tradeIn,down,rate,term].forEach(el=>{if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});});
-  })();
-  </script>
+  <script src="loan-math.js" defer></script>
+  <script src="special-loan.js" defer></script>
 </body>
 </html>

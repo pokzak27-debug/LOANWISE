@@ -27,15 +27,8 @@ function initCalculator() {
   const calculateBtn = document.getElementById('calculateBtn');
   const monthlyPaymentOutput = document.getElementById('monthlyPayment');
   const totalPaymentOutput = document.getElementById('totalPayment');
+  if (!loanAmountInput || !interestRateInput || !loanTermInput || !calculateBtn) return;
   const totalInterestOutput = document.getElementById('totalInterest');
-
-  function calculateMonthlyPayment(principal, annualRate, months) {
-    if (principal <= 0 || months <= 0) return null;
-    const monthlyRate = annualRate / 100 / 12;
-    if (monthlyRate === 0) return principal / months;
-    const factor = Math.pow(1 + monthlyRate, months);
-    return (principal * monthlyRate * factor) / (factor - 1);
-  }
 
   function formatCurrency(amount, currency) {
     const validCurrency = CURRENCIES.includes(currency) ? currency : 'USD';
@@ -50,14 +43,6 @@ function initCalculator() {
       options.maximumFractionDigits = 0;
     }
     return new Intl.NumberFormat('en-US', options).format(amount);
-  }
-
-  function validateInput(value, min, max, isFloat) {
-    const parsed = isFloat ? parseFloat(value) : parseInt(value, 10);
-    if (isNaN(parsed)) return { valid: false, value: null };
-    if (min !== undefined && parsed < min) return { valid: false, value: null };
-    if (max !== undefined && parsed > max) return { valid: false, value: null };
-    return { valid: true, value: parsed };
   }
 
   // Batched DOM writes: all textContent first, then all classList, to avoid read-write interleaving
@@ -84,23 +69,27 @@ function initCalculator() {
     if (totalInterestOutput) totalInterestOutput.classList.add('has-value');
   }
 
-  function handleCalculate() {
-    const principalResult = validateInput(loanAmountInput.value, 1, undefined, true);
-    const rateResult = validateInput(interestRateInput.value, 0, 100, true);
-    const monthsResult = validateInput(loanTermInput.value, 1, 600, false);
+  const error = document.createElement('p');
+  error.setAttribute('role', 'status');
+  calculateBtn.insertAdjacentElement('afterend', error);
 
-    if (!principalResult.valid || !monthsResult.valid) {
+  function handleCalculate() {
+    const principal = LoanMath.number(loanAmountInput.value, 1);
+    const annualRate = LoanMath.number(interestRateInput.value, 0, 100);
+    const months = LoanMath.number(loanTermInput.value, 1, 600, true);
+    const currency = currencySelect.value;
+
+    error.textContent = principal === null ? 'Enter a loan amount of at least 1.'
+      : annualRate === null ? 'Enter a rate between 0% and 100%.'
+      : months === null ? 'Enter a whole term from 1 to 600 months.' : '';
+    if (error.textContent) {
       clearResults();
       return;
     }
 
-    const principal = principalResult.value;
-    const annualRate = rateResult.valid ? rateResult.value : 0;
-    const months = monthsResult.value;
-    const currency = currencySelect.value;
-
-    const payment = calculateMonthlyPayment(principal, annualRate, months);
-    if (payment === null || !isFinite(payment)) {
+    const payment = LoanMath.monthlyPayment(principal, annualRate, months);
+    if (!Number.isFinite(payment * months)) {
+      error.textContent = 'The loan amount is too large to calculate.';
       clearResults();
       return;
     }
@@ -118,7 +107,15 @@ function initCalculator() {
     }
   }
 
-  if (calculateBtn) calculateBtn.addEventListener('click', handleCalculate);
+  calculateBtn.addEventListener('click', handleCalculate);
+
+  if (loanAmountInput.hasAttribute('data-prefill')) {
+    const params = new URLSearchParams(location.search);
+    const amount = LoanMath.number(params.get('amount') ?? '', 1);
+    const term = LoanMath.number(params.get('months') ?? '', 1, 600, true);
+    if (amount !== null) loanAmountInput.value = amount;
+    if (term !== null) loanTermInput.value = term;
+  }
 
   const formInputs = [currencySelect, loanAmountInput, interestRateInput, loanTermInput];
   for (let i = 0; i < formInputs.length; i++) {
