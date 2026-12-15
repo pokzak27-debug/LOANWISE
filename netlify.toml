@@ -30,6 +30,25 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Legacy URLs without the .html extension
+[[redirects]]
+  from = "/mortgage-500k-payment"
+  to = "/mortgage-calculator.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mortgage-30-year-calculator"
+  to = "/mortgage-calculator.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home-improvement-loan-calculator"
+  to = "/personal-loan-calculator.html"
+  status = 301
+  force = true
+
 # =============================================================================
 # PRETTY URLs — policy & key pages
 # =============================================================================
